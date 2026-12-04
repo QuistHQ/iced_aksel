@@ -4,7 +4,6 @@
 
 use std::hash::Hash;
 
-use derivative::Derivative;
 use iced_core::{Point, Rectangle, mouse};
 use indexmap::IndexMap;
 use rapidhash::fast::RandomState;
@@ -124,24 +123,23 @@ impl<Message: Clone, Tag: Hash + Eq + Clone> Interaction<Message, Tag> {
 }
 
 /// A stored interaction waiting to be tested against mouse events.
-#[derive(Derivative)]
-#[derivative(Debug)]
+#[derive(derive_more::Debug)]
 pub(crate) struct ResolvedInteraction<Message: Clone, Tag> {
     pub priority: u16,
     pub area: Area,
     pub bounding_box: Rectangle,
 
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     pub cursor_handler: Option<CursorHandler>,
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     pub on_enter: Option<EnterHandler<Message, Tag>>,
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     pub on_exit: Option<ExitHandler<Message, Tag>>,
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     pub on_drag: Option<DragHandler<Message, Tag>>,
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     pub on_press: Option<PressHandler<Message, Tag>>,
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     pub on_release: Option<ReleaseHandler<Message, Tag>>,
 }
 

@@ -29,10 +29,9 @@ nursery = { level = "deny", priority = -1 }
 
 [workspace.dependencies]
 aksel = "0.2"
-chrono = "0.4"
+jiff = "1.1"
 cpal = "0.18.2"
-derive_more = { version = "2.0", features = ["from", "error", "display", "into"] }
-derivative = "2.2"
+derive_more = { version = "2.0", features = ["from", "error", "display", "into", "debug"] }
 earcutr = "0.5"
 iced = { version = "0.14.0", features = ["tokio"] }
 iced_core = "0.14.0"

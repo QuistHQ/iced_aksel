@@ -1,12 +1,12 @@
 use std::{collections::BTreeMap, ops::RangeInclusive};
 
-use chrono::{Datelike, TimeZone, Timelike};
 use iced::{Point, mouse::ScrollDelta};
 use iced_aksel::{
     Axis, Cached, Chart, Delta, DragEvent, Measure, ReleaseEvent, ScrollEvent, State,
     axis::{MarkerContext, MarkerPosition, Position, TickContext, TickResult},
     scale::Linear,
 };
+use jiff::{Timestamp, ZonedDateTime, tz::TimeZone};
 
 use crate::{
     AxisId, CANDLES_AMOUNT, X_AXIS_ID, Y_AXIS_ID, Y_VOL_AXIS_ID,
@@ -184,9 +184,8 @@ impl CandlestickChart {
                     .then_some(Message::OnAxisDoubleClick(id).into())
             })
             .marker(&X_AXIS_ID, MarkerPosition::Cursor, |ctx| {
-                let timestamp_seconds = ctx.value as i64 * 60;
-                let datetime = chrono::Utc.timestamp_opt(timestamp_seconds, 0).single()?;
-                Some(ctx.marker(datetime.format("%a %d %b '%g %H:%M").to_string()))
+                let datetime = minutes_to_utc(ctx.value)?;
+                Some(ctx.marker(datetime.strftime("%a %d %b '%g %H:%M").to_string()))
             })
             .marker(
                 &Y_AXIS_ID,
@@ -412,14 +411,14 @@ impl CandlestickChart {
     // Function for creating the main X-axis (with labels).
     fn create_x_axis(range: (f64, f64)) -> Axis<f64> {
         let scale = Linear::new(range.0, range.1);
-        let mut current_month = u32::MAX;
+        let mut current_month = i8::MAX;
         let mut shown_month = false;
 
         let tick_renderer = move |ctx: TickContext<f64>| -> TickResult {
             let span = ctx.scale_span() as i64;
-            let timestamp_seconds = ctx.tick.value as i64 * 60; // Assuming 1 unit = 1 minute
+            // Assuming 1 unit = 1 minute
 
-            let Some(datetime) = chrono::Utc.timestamp_opt(timestamp_seconds, 0).single() else {
+            let Some(datetime) = minutes_to_utc(ctx.tick.value) else {
                 return TickResult::default();
             };
 
@@ -449,9 +448,9 @@ impl CandlestickChart {
 
                     // 3. Format the text
                     if is_midnight {
-                        datetime.format("%a").to_string()
+                        datetime.strftime("%a").to_string()
                     } else {
-                        datetime.format("%H:%M").to_string()
+                        datetime.strftime("%H:%M").to_string()
                     }
                 }
                 // 10080 minutes = 7 days (showing days/months)
@@ -463,9 +462,9 @@ impl CandlestickChart {
 
                     if !shown_month {
                         shown_month = true;
-                        datetime.format("%b").to_string()
+                        datetime.strftime("%b").to_string()
                     } else {
-                        datetime.format("%d").to_string()
+                        datetime.strftime("%d").to_string()
                     }
                 }
             };
@@ -570,4 +569,10 @@ fn get_y_vol_range_with_margin(
         let margin_amount = (y_high + 1e-6) * margin_percent;
         (0.0, y_high + margin_amount) // Volume axis always starts at 0
     })
+}
+
+/// Converts a chart value (minutes since the Unix epoch) into a UTC date-time.
+fn minutes_to_utc(minutes: f64) -> Option<ZonedDateTime> {
+    let timestamp = Timestamp::from_second(minutes as i64 * 60).ok()?;
+    Some(timestamp.to_zoned_datetime(TimeZone::UTC))
 }

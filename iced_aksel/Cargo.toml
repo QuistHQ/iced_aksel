@@ -14,7 +14,6 @@ exclude.workspace = true
 [dependencies]
 aksel.workspace = true
 derive_more.workspace = true
-derivative.workspace = true
 iced_core.workspace = true
 iced_graphics.workspace = true
 iced_renderer.workspace = true
@@ -36,7 +35,6 @@ realfft.workspace = true
 cpal.workspace = true
 strum.workspace = true
 strum_macros.workspace = true
-chrono.workspace = true
 iced.workspace = true
 
 [lints]

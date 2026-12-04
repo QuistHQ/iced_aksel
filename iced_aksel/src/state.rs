@@ -1,7 +1,6 @@
 use std::hash::Hash;
 
 use aksel::Float;
-use derivative::Derivative;
 use indexmap::{IndexMap, map::IterMut};
 
 use crate::Axis;
@@ -29,8 +28,7 @@ use crate::Axis;
 /// // 2. Pass the state to the Chart during rendering
 /// let chart: Chart<&str, f64, Message> = Chart::new(&chart_state);
 /// ```
-#[derive(Default, Derivative)]
-#[derivative(Debug)]
+#[derive(Default, derive_more::Debug)]
 pub struct State<AxisId: Hash + Eq, Domain, Theme = iced_core::Theme> {
     axes: IndexMap<AxisId, Axis<Domain, Theme>>,
     version: u64,
