@@ -89,6 +89,7 @@ pub struct Document<Renderer: crate::Renderer> {
 }
 
 impl<Renderer: crate::Renderer> Document<Renderer> {
+    /// Create a new [Document] with the given [Options].
     pub const fn new(options: Options) -> Self {
         Self {
             options,
