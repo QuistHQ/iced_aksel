@@ -3,7 +3,6 @@ use crate::style::{AxisStyle, BadgeStyle, TickLineStyle};
 use super::{Orientation, label::LabelBounds};
 
 use aksel::{Float, Tick};
-use derivative::Derivative;
 use iced_core::{
     Border, Color, Pixels, Point, Rectangle, Shadow,
     text::{self, paragraph::Plain},
@@ -345,8 +344,7 @@ type LabelPolicyFn<D> = dyn for<'a> Fn(LabelDecisionContext<'a, D>) -> LabelDeci
 /// Policy for determining which axis labels to render.
 ///
 /// Controls label visibility and overlap detection to ensure readable axis labels.
-#[derive(Derivative, Default)]
-#[derivative(Debug)]
+#[derive(derive_more::Debug, Default)]
 pub enum LabelPolicy<D> {
     /// Render all labels without any overlap detection.
     #[default]
@@ -357,7 +355,7 @@ pub enum LabelPolicy<D> {
         min_gap: f32,
     },
     /// Use a custom function to decide which labels to render.
-    Custom(#[derivative(Debug = "ignore")] Box<LabelPolicyFn<D>>),
+    Custom(#[debug(skip)] Box<LabelPolicyFn<D>>),
 }
 
 impl<D> LabelPolicy<D> {

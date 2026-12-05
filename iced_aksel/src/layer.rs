@@ -2,19 +2,17 @@ use std::hash::Hash;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use aksel::Float;
-use derivative::Derivative;
 
 use crate::PlotData;
 
 use super::plot;
 
-#[derive(Derivative)]
-#[derivative(Debug)]
+#[derive(derive_more::Debug)]
 pub struct Layer<'a, AxisId, Domain, Message, Tag, Renderer, Theme> {
     pub(crate) horizontal_axis_id: AxisId,
     pub(crate) vertical_axis_id: AxisId,
 
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     pub(crate) items: &'a dyn plot::PlotData<Domain, Message, Tag, Renderer, Theme>,
 }
 

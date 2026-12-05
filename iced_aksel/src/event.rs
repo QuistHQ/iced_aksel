@@ -263,7 +263,7 @@ macro_rules! impl_handlers {
             $action:ident : $Args:ty
         );+ $(;)?
     ) => {
-        paste::paste! {
+        pastey::paste! {
             $(
                 $(#[$doc])*
                 pub fn [<on_ $action>]<H, Marker>(mut self, h: H) -> Self

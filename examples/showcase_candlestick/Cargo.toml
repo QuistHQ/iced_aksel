@@ -5,7 +5,7 @@ edition.workspace = true
 publish = false
 
 [dependencies]
-chrono.workspace = true
+jiff.workspace = true
 iced.workspace = true
 rand.workspace = true
 
