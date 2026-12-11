@@ -9,8 +9,7 @@ use std::{
     ops::{Deref, DerefMut},
 };
 
-use aksel::{Float, Scale, Tick};
-use derivative::Derivative;
+use aksel::{Float, Scale};
 use iced_core::{
     Layout, Pixels, Point, Rectangle, Size, Text,
     alignment::Vertical,
@@ -63,22 +62,21 @@ type StyleOverrideFn = RefCell<Box<dyn FnMut(&mut AxisStyle)>>;
 ///         ..Default::default()
 ///     });
 /// ```
-#[derive(Derivative)]
-#[derivative(Debug)]
+#[derive(derive_more::Debug)]
 pub struct Axis<D, Theme = iced_core::Theme> {
     position: Position,
     thickness: Pixels,
     invisible: bool,
     render_grid: bool,
 
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     scale: Box<dyn Scale<Domain = D, Normalized = f32>>,
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     tick_renderer: Option<TickRendererFn<D, Theme>>,
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     style_override: Option<StyleOverrideFn>,
 
-    #[derivative(Debug = "ignore")]
+    #[debug(skip)]
     label_policy: LabelPolicy<D>,
 }
 
