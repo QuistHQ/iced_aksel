@@ -9,7 +9,7 @@ use std::{
     ops::{Deref, DerefMut},
 };
 
-use aksel::{Float, Scale};
+use aksel::{Float, Scale, Tick};
 use iced_core::{
     Layout, Pixels, Point, Rectangle, Size, Text,
     alignment::Vertical,
