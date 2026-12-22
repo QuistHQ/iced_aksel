@@ -18,6 +18,7 @@ const X: &str = "x";
 const Y: &str = "y";
 
 /// The chart never runs in an application, so it doesn't produce any messages.
+#[allow(clippy::empty_enums)]
 #[derive(Debug, Clone)]
 enum Message {}
 

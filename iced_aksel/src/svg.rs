@@ -578,6 +578,7 @@ mod tests {
     use iced_core::Theme;
 
     #[derive(Debug, Clone)]
+    #[allow(clippy::empty_enums)]
     enum Message {}
 
     struct Shapes;
